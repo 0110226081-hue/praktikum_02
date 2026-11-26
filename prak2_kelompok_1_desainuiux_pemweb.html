@@ -1,0 +1,418 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Pemesanan Barang</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eeeeee;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            width: 750px;
+            max-width: 95%;
+            margin: auto;
+            padding: 25px;
+            background: white;
+            border: 1px solid #999;
+            box-sizing: border-box;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 14px;
+            background: #dddddd;
+            border: 1px solid #555;
+            margin-bottom: 25px;
+        }
+
+        nav a {
+            color: black;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .form-area {
+            display: flex;
+            gap: 25px;
+        }
+
+        .photo {
+            width: 155px;
+            flex-shrink: 0;
+        }
+
+        .photo img {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+            border: 2px solid #555;
+        }
+
+        .upload-button {
+            margin-top: 10px;
+            padding: 7px;
+            cursor: pointer;
+        }
+
+        .details {
+            flex: 1;
+        }
+
+        .form-group {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            width: 130px;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="email"],
+        input[type="tel"],
+        select {
+            width: 100%;
+            max-width: 230px;
+            padding: 9px;
+            border: 1px solid #888;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .checkbox-area {
+            margin-left: 135px;
+            margin-bottom: 15px;
+            font-size: 13px;
+        }
+
+        .checkbox-area label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .submit-button {
+            display: block;
+            margin: 25px auto 5px;
+            padding: 10px 25px;
+            background: green;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .submit-button:hover {
+            background: darkgreen;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .form-area {
+                flex-direction: column;
+            }
+
+            .form-group label {
+                width: 115px;
+            }
+
+            .checkbox-area {
+                margin-left: 120px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>FORM PEMESANAN BARANG</h2>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Generate Link</a>
+        <a href="#">Transaction History</a>
+        <a href="#">Policy</a>
+        <a href="#">About</a>
+        <a href="#">Logout</a>
+    </nav>
+
+    <form id="formPesanan">
+
+        <div class="form-area">
+
+            <!-- FOTO BARANG -->
+            <div class="photo">
+
+                <img
+                    id="gambarBarang"
+                    src="macbook-air.jpg"
+                    alt="Foto MacBook"
+                >
+
+                <input
+                    type="file"
+                    id="uploadGambar"
+                    accept="image/*"
+                    hidden
+                >
+
+                <button
+                    type="button"
+                    class="upload-button"
+                    onclick="document.getElementById('uploadGambar').click()">
+                    Upload Picture
+                </button>
+
+            </div>
+
+            <!-- DETAIL BARANG -->
+            <div class="details">
+
+                <div class="form-group">
+                    <label>Title Here:</label>
+                    <input
+                        type="text"
+                        id="judul"
+                        value="MacBook Air E800"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Description:</label>
+                    <input
+                        type="text"
+                        id="deskripsi"
+                        value="Year: 2004"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label></label>
+                    <input
+                        type="text"
+                        value="Model: MacBook Air"
+                        readonly
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label></label>
+                    <input
+                        type="text"
+                        value="Condition: Mint"
+                        readonly
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Account Number:</label>
+                    <input
+                        type="text"
+                        id="rekening"
+                        value="123-456-789-0"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Bank:</label>
+                    <select id="bank">
+                        <option>HSBC</option>
+                        <option>BCA</option>
+                        <option>BRI</option>
+                        <option>BNI</option>
+                        <option>Mandiri</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Account Holder:</label>
+                    <input
+                        type="text"
+                        id="pemilik"
+                        placeholder="Nama Anda"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Transaction:</label>
+                    <input
+                        type="number"
+                        id="jumlah"
+                        value="1"
+                        min="1"
+                        required
+                    >
+                </div>
+
+                <div class="checkbox-area">
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            id="mobileCheck"
+                            checked
+                        >
+                        Send to Mobile Phone
+                    </label>
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            id="emailCheck"
+                            checked
+                        >
+                        Send to Email
+                    </label>
+
+                </div>
+
+                <div class="form-group">
+                    <label>Send to Mobile Phone:</label>
+                    <input
+                        type="tel"
+                        id="telepon"
+                        placeholder="08xxxxxxxxxx"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Send to Email:</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="nama@email.com"
+                    >
+                </div>
+
+            </div>
+
+        </div>
+
+        <button type="submit" class="submit-button">
+            Generate New Link
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+
+    // CODING UNTUK MENAMPILKAN FOTO BARANG
+
+    document.getElementById("uploadGambar")
+    .addEventListener("change", function() {
+
+        const file = this.files[0];
+
+        if (file) {
+
+            const reader = new FileReader();
+
+            reader.onload = function(event) {
+
+                document.getElementById("gambarBarang").src =
+                    event.target.result;
+
+            };
+
+            reader.readAsDataURL(file);
+        }
+
+    });
+
+
+    // CODING UNTUK MENYIMPAN DATA PESANAN
+
+    document.getElementById("formPesanan")
+    .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const mobileCheck =
+            document.getElementById("mobileCheck").checked;
+
+        const emailCheck =
+            document.getElementById("emailCheck").checked;
+
+        if (mobileCheck &&
+            !document.getElementById("telepon").value) {
+
+            alert("Silakan isi nomor HP terlebih dahulu!");
+            return;
+        }
+
+        if (emailCheck &&
+            !document.getElementById("email").value) {
+
+            alert("Silakan isi email terlebih dahulu!");
+            return;
+        }
+
+        const data = {
+
+            judul: document.getElementById("judul").value,
+
+            deskripsi: document.getElementById("deskripsi").value,
+
+            rekening: document.getElementById("rekening").value,
+
+            bank: document.getElementById("bank").value,
+
+            pemilik: document.getElementById("pemilik").value,
+
+            jumlah: document.getElementById("jumlah").value,
+
+            telepon: document.getElementById("telepon").value,
+
+            email: document.getElementById("email").value,
+
+            mobileCheck: mobileCheck,
+
+            emailCheck: emailCheck,
+
+            gambar: document.getElementById("gambarBarang").src
+
+        };
+
+        localStorage.setItem(
+            "dataPesanan",
+            JSON.stringify(data)
+        );
+
+        window.location.href = "hasil_pemesanan.html";
+
+    });
+
+</script>
+
+</body>
+</html>

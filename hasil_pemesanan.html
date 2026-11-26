@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Pemesanan Barang</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eeeeee;
+            padding: 30px;
+        }
+
+        .container {
+            width: 650px;
+            max-width: 95%;
+            margin: auto;
+            padding: 25px;
+            background: white;
+            border: 1px solid #999;
+            box-sizing: border-box;
+        }
+
+        h2 {
+            text-align: center;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 15px;
+        }
+
+        h3 {
+            color: #333;
+        }
+
+        .product {
+            display: flex;
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .product img {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+            border: 1px solid #888;
+        }
+
+        .info {
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .button {
+            display: block;
+            margin: 25px auto 0;
+            padding: 10px 20px;
+            background: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        @media print {
+            .button {
+                display: none;
+            }
+
+            body {
+                background: white;
+                padding: 0;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>HASIL PEMESANAN BARANG</h2>
+
+    <p>
+        Terima kasih! Pemesanan barang Anda telah diterima.
+    </p>
+
+    <h3>Informasi Barang</h3>
+
+    <div class="product">
+
+        <img id="gambar" alt="Foto Barang">
+
+        <div class="info">
+
+            <b id="judul"></b>
+
+            <p id="deskripsi"></p>
+
+            <p>Jumlah: <span id="jumlah"></span></p>
+
+        </div>
+
+    </div>
+
+    <hr>
+
+    <h3>Informasi Pembayaran</h3>
+
+    <div class="info">
+
+        <p>Bank: <span id="bank"></span></p>
+
+        <p>Account Holder: <span id="pemilik"></span></p>
+
+        <p>Account Number: <span id="rekening"></span></p>
+
+    </div>
+
+    <hr>
+
+    <h3>Informasi Pengiriman</h3>
+
+    <div class="info">
+
+        <p>Mobile Phone: <span id="telepon"></span></p>
+
+        <p>Email: <span id="email"></span></p>
+
+    </div>
+
+    <hr>
+
+    <p>
+        Terima kasih telah melakukan pemesanan.
+    </p>
+
+    <button class="button" onclick="window.print()">
+        Cetak Hasil Pemesanan
+    </button>
+
+</div>
+
+
+<script>
+
+    // MENGAMBIL DATA DARI HALAMAN FORM
+
+    const data = JSON.parse(
+        localStorage.getItem("dataPesanan")
+    );
+
+    if (data) {
+
+        document.getElementById("gambar").src =
+            data.gambar;
+
+        document.getElementById("judul").textContent =
+            data.judul;
+
+        document.getElementById("deskripsi").textContent =
+            data.deskripsi;
+
+        document.getElementById("jumlah").textContent =
+            data.jumlah;
+
+        document.getElementById("bank").textContent =
+            data.bank;
+
+        document.getElementById("pemilik").textContent =
+            data.pemilik;
+
+        document.getElementById("rekening").textContent =
+            data.rekening;
+
+        document.getElementById("telepon").textContent =
+            data.mobileCheck ? data.telepon : "Tidak dipilih";
+
+        document.getElementById("email").textContent =
+            data.emailCheck ? data.email : "Tidak dipilih";
+
+    } else {
+
+        document.querySelector(".container").textContent =
+            "Data pemesanan belum tersedia. Silakan isi form terlebih dahulu.";
+
+    }
+
+</script>
+
+</body>
+</html>
